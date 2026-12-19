@@ -359,6 +359,7 @@
 				<ZeusReels
 					spinning={isSpinning}
 					targetCols={visibleRows}
+					isFreeSpins={isFreeSpins}
 				/>
 				{#if mysteryPhase === 'charge'}
 					<svg class="mystery-arcs" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
