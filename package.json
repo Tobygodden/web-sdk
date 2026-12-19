@@ -28,6 +28,10 @@
   },
   "packageManager": "pnpm@10.5.0",
   "pnpm": {
+    "overrides": {
+      "cross-spawn": "7.1.2",
+      "vite": "6.4.6"
+    },
     "onlyBuiltDependencies": [
       "esbuild",
       "svelte-preprocess"

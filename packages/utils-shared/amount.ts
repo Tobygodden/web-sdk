@@ -34,13 +34,26 @@ export const numberToCurrencyString = (value: number) => {
 		return `${NO_LOCALISATION_CURRENCY_MAP[stateBet.currency]} ${numberToFloat(value).toFixed(2)}`;
 	}
 
-	return stateI18n.i18n.number(value, {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2,
-		style: 'currency',
-		currency: stateBet.currency,
-		// numberingSystem: 'latn',
-	});
+	try {
+		return stateI18n.i18n.number(value, {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2,
+			style: 'currency',
+			currency: stateBet.currency,
+			// numberingSystem: 'latn',
+		});
+	} catch {
+		const locale =
+			typeof navigator !== 'undefined' && navigator.language
+				? navigator.language
+				: 'en-US';
+		return new Intl.NumberFormat(locale, {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2,
+			style: 'currency',
+			currency: stateBet.currency,
+		}).format(value);
+	}
 };
 
 export const bookEventAmountToCurrencyString = (bookEventAmount: number) => {
